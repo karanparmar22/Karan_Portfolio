@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karan Parmar — Community & Social Listening Strategist</title>
+<meta name="description" content="Community and social listening strategist with 8+ years across Leo Burnett, FCB, Locobuzz. Crisis monitoring, sentiment analysis, real-time engagement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#10211c;
+    --paper:#f6f3ec;
+    --signal:#ff5a36;
+    --line:#d7cfbd;
+    --calm:#4f6d63;
+    --panel:#fffdf8;
+    --mono: 'IBM Plex Mono', monospace;
+    --display: 'Fraunces', serif;
+    --body: 'Inter', sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+
+  ::selection{background:var(--signal);color:var(--paper);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ===== Top ticker ===== */
+  .ticker-wrap{
+    border-bottom:1px solid var(--ink);
+    background:var(--ink);
+    color:var(--paper);
+    overflow:hidden;
+    white-space:nowrap;
+    height:34px;
+    display:flex;
+    align-items:center;
+  }
+  .ticker{
+    display:inline-flex;
+    gap:48px;
+    padding-left:100%;
+    animation:scroll-left 38s linear infinite;
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.04em;
+  }
+  .ticker span{display:inline-flex;align-items:center;gap:8px;opacity:0.9;}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--signal);display:inline-block;flex-shrink:0;}
+  @keyframes scroll-left{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-100%);}
+  }
+
+  /* ===== Layout shell ===== */
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+
+  header.site{
+    padding:18px 0 0;
+  }
+  .nav-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 0 28px;
+    border-bottom:1px solid var(--line);
+  }
+  .wordmark{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+  .nav-links{
+    display:flex;
+    gap:24px;
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.04em;
+  }
+  .nav-links a{text-decoration:none;opacity:0.7;transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;}
+
+  /* ===== Hero ===== */
+  .hero{
+    padding:64px 0 56px;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:36px;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--calm);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:8px;height:8px;border-radius:50%;
+    background:var(--signal);
+    animation:pulse 2.2s ease-in-out infinite;
+    flex-shrink:0;
+  }
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(255,90,54,0.45);}
+    50%{box-shadow:0 0 0 7px rgba(255,90,54,0);}
+  }
+  h1{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(40px, 7vw, 76px);
+    line-height:1.02;
+    letter-spacing:-0.015em;
+    margin:0 0 22px;
+  }
+  h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--calm);
+  }
+  .hero-sub{
+    font-size:18px;
+    line-height:1.6;
+    max-width:620px;
+    color:#33453e;
+    margin:0 0 28px;
+  }
+  .hero-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .pill{
+    font-family:var(--mono);
+    font-size:12px;
+    border:1px solid var(--line);
+    padding:7px 13px;
+    border-radius:100px;
+    background:var(--panel);
+  }
+
+  /* ===== Waveform divider ===== */
+  .wave{
+    width:100%;
+    height:56px;
+    display:block;
+    margin:8px 0 0;
+  }
+
+  /* ===== Section scaffolding ===== */
+  section{padding:54px 0;border-top:1px solid var(--line);}
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:30px;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .section-label{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--calm);
+  }
+  h2{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(26px,3.4vw,38px);
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+
+  /* ===== Brand strip ===== */
+  .brand-strip{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0;
+    border:1px solid var(--line);
+    background:var(--panel);
+  }
+  .brand-cell{
+    flex:1 1 130px;
+    text-align:center;
+    padding:20px 10px;
+    font-family:var(--display);
+    font-weight:500;
+    font-size:17px;
+    border-right:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .brand-cell:last-child{border-right:none;}
+
+  /* ===== Experience ===== */
+  .exp-list{
+    border-top:1px solid var(--line);
+  }
+  .exp-row{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:24px;
+    padding:22px 0;
+    border-bottom:1px solid var(--line);
+    align-items:start;
+  }
+  .exp-time{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--calm);
+    padding-top:4px;
+  }
+  .exp-role{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:21px;
+    margin:0 0 4px;
+  }
+  .exp-org{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--calm);
+  }
+
+  /* ===== Case studies ===== */
+  .cases{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .case{
+    background:var(--panel);
+    padding:30px 28px;
+    display:grid;
+    grid-template-columns:80px 1fr;
+    gap:22px;
+  }
+  .case-tag{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--signal);
+    padding-top:3px;
+  }
+  .case h3{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:21px;
+    margin:0 0 10px;
+  }
+  .case p{
+    margin:0;
+    line-height:1.65;
+    color:#33453e;
+    font-size:15px;
+  }
+
+  /* ===== Metrics ===== */
+  .metrics{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .metric{
+    background:var(--ink);
+    color:var(--paper);
+    padding:32px 24px;
+  }
+  .metric-num{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(28px,4vw,42px);
+    color:var(--signal);
+    line-height:1;
+    margin-bottom:10px;
+  }
+  .metric-label{
+    font-family:var(--mono);
+    font-size:12.5px;
+    line-height:1.5;
+    opacity:0.85;
+  }
+
+  /* ===== Toolkit ===== */
+  .toolkit-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .tool-group{
+    background:var(--panel);
+    padding:24px 22px;
+  }
+  .tool-group h4{
+    font-family:var(--mono);
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--calm);
+    margin:0 0 12px;
+  }
+  .tool-group ul{
+    list-style:none;
+    margin:0;padding:0;
+    display:flex;flex-wrap:wrap;gap:8px;
+  }
+  .tool-group li{
+    font-family:var(--body);
+    font-size:14px;
+    border:1px solid var(--line);
+    padding:5px 11px;
+    border-radius:5px;
+    background:var(--paper);
+  }
+
+  /* ===== Channels ===== */
+  .channels{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .chan{
+    font-family:var(--mono);
+    font-size:13px;
+    padding:9px 16px;
+    border:1px solid var(--ink);
+    border-radius:100px;
+  }
+
+  /* ===== Footer / contact ===== */
+  footer{
+    padding:60px 0 50px;
+    border-top:1px solid var(--ink);
+    background:var(--ink);
+    color:var(--paper);
+    margin-top:40px;
+  }
+  .foot-inner{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:28px;
+  }
+  footer h2{color:var(--paper);}
+  .foot-eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:#9fb3a9;
+    margin-bottom:14px;
+  }
+  .contact-links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px;
+    margin-top:22px;
+    font-family:var(--mono);
+    font-size:14px;
+  }
+  .contact-links a{
+    text-decoration:none;
+    border-bottom:1px solid var(--signal);
+    padding-bottom:2px;
+  }
+  .foot-base{
+    margin-top:46px;
+    padding-top:20px;
+    border-top:1px solid rgba(246,243,236,0.15);
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:#9fb3a9;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  /* ===== Responsive ===== */
+  @media (min-width:760px){
+    .hero{grid-template-columns:1fr;}
+    .case{grid-template-columns:90px 1fr;}
+  }
+  @media (max-width:680px){
+    .exp-row{grid-template-columns:1fr;gap:6px;}
+    .metrics{grid-template-columns:1fr;}
+    .case{grid-template-columns:1fr;}
+    .case-tag{padding-top:0;}
+  }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--signal);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker">
+    <span><span class="dot"></span>8+ YEARS IN SOCIAL LISTENING</span>
+    <span><span class="dot"></span>3,000+ DAILY INTERACTIONS HANDLED</span>
+    <span><span class="dot"></span>6 PLATFORMS MONITORED</span>
+    <span><span class="dot"></span>CRISIS & ORM SPECIALIST</span>
+    <span><span class="dot"></span>MUMBAI → TORONTO</span>
+    <span><span class="dot"></span>8+ YEARS IN SOCIAL LISTENING</span>
+    <span><span class="dot"></span>3,000+ DAILY INTERACTIONS HANDLED</span>
+    <span><span class="dot"></span>6 PLATFORMS MONITORED</span>
+    <span><span class="dot"></span>CRISIS & ORM SPECIALIST</span>
+    <span><span class="dot"></span>MUMBAI → TORONTO</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="site">
+    <div class="nav-row">
+      <div class="wordmark">KARAN PARMAR</div>
+      <nav class="nav-links">
+        <a href="#work">Experience</a>
+        <a href="#cases">Case Studies</a>
+        <a href="#toolkit">Toolkit</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" style="border:none;padding-bottom:0;">
+    <div class="eyebrow">Live since 2017 — monitoring brand conversations across India</div>
+    <h1>I listen to what<br>brands can't <em>hear</em><br>on their own.</h1>
+    <p class="hero-sub">Community & social listening strategist with 8+ years turning high-volume, high-stakes conversations — from festive campaigns to banking crises — into sentiment intelligence, fast response, and brand trust. Based in Mumbai, looking to bring that to Toronto.</p>
+    <div class="hero-meta">
+      <span class="pill">8+ years in market</span>
+      <span class="pill">Mumbai → Toronto</span>
+      <span class="pill">3,000+ daily interactions handled</span>
+    </div>
+  </section>
+
+  <svg class="wave" viewBox="0 0 1080 56" preserveAspectRatio="none" aria-hidden="true">
+    <polyline points="0,28 40,28 55,8 70,48 85,16 100,40 115,28 160,28 175,12 190,44 205,28 260,28 280,4 300,52 320,28 400,28 420,18 440,38 460,28 540,28 560,10 580,46 600,28 680,28 700,20 720,36 740,28 820,28 840,6 860,50 880,28 960,28 980,16 1000,40 1020,28 1080,28"
+      fill="none" stroke="#ff5a36" stroke-width="2"/>
+  </svg>
+
+  <section id="brands" style="border-top:none;">
+    <div class="section-head">
+      <h2>Conversations I've managed</h2>
+      <span class="section-label">Top brands worked on</span>
+    </div>
+    <div class="brand-strip">
+      <div class="brand-cell">Abbott</div>
+      <div class="brand-cell">Whisper</div>
+      <div class="brand-cell">Huggies</div>
+      <div class="brand-cell">Mahindra</div>
+      <div class="brand-cell">Tata</div>
+      <div class="brand-cell">ICICI Bank</div>
+      <div class="brand-cell">Bunge</div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="section-head">
+      <h2>Experience</h2>
+      <span class="section-label">8 years, 5 agencies</span>
+    </div>
+    <div class="exp-list">
+      <div class="exp-row">
+        <div class="exp-time">Most recent</div>
+        <div>
+          <div class="exp-role">Community Manager & Social Listening Lead</div>
+          <div class="exp-org">Leo Burnett</div>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-time">Prior</div>
+        <div>
+          <div class="exp-role">Community Manager — Multi-platform</div>
+          <div class="exp-org">FCB Group</div>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-time">Prior</div>
+        <div>
+          <div class="exp-role">Community Manager — Social Media</div>
+          <div class="exp-org">Chimp & Zinc</div>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-time">Prior</div>
+        <div>
+          <div class="exp-role">Community & ORM Manager</div>
+          <div class="exp-org">Locobuzz</div>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-time">Earliest</div>
+        <div>
+          <div class="exp-role">Data Analyst</div>
+          <div class="exp-org">Germinait Solutions</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="section-head">
+      <h2>Case studies</h2>
+      <span class="section-label">From campaign buzz to banking crisis</span>
+    </div>
+    <div class="cases">
+      <div class="case">
+        <div class="case-tag">Campaign<br>Engagement</div>
+        <div>
+          <h3>Tata Sky — World TV Day</h3>
+          <p>Built an ORM-led engagement strategy by identifying and engaging television personalities and entertainment creators, amplifying campaign visibility organically and lifting audience participation beyond paid reach.</p>
+        </div>
+      </div>
+      <div class="case">
+        <div class="case-tag">Sentiment<br>& Trust</div>
+        <div>
+          <h3>Whisper — Community Engagement</h3>
+          <p>Tracked recurring audience conversations around women's hygiene and wellness, then used relatable, real-time engagement to shift sentiment and deepen participation through the campaign window.</p>
+        </div>
+      </div>
+      <div class="case">
+        <div class="case-tag">Crisis<br>Response</div>
+        <div>
+          <h3>ICICI Bank & Yes Bank — Crisis Monitoring</h3>
+          <p>Managed high-volume sentiment monitoring through two sensitive banking moments — the Chanda Kochhar controversy and the Yes Bank moratorium — preparing escalation reports and supporting rapid-response communication when trust was on the line.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="metrics" style="border-top:none;">
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-num">3,000+</div>
+        <div class="metric-label">Daily interactions managed during high-volume campaigns</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">6</div>
+        <div class="metric-label">Platforms monitored simultaneously — IG, X, Reddit, Quora, LinkedIn, YouTube</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">2</div>
+        <div class="metric-label">Major banking-sector crises monitored end-to-end</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="toolkit">
+    <div class="section-head">
+      <h2>Toolkit</h2>
+      <span class="section-label">What I run the listening on</span>
+    </div>
+    <div class="toolkit-grid">
+      <div class="tool-group">
+        <h4>Listening platforms</h4>
+        <ul>
+          <li>Sprinklr</li>
+          <li>Brandwatch</li>
+          <li>Hootsuite</li>
+          <li>Locobuzz</li>
+        </ul>
+      </div>
+      <div class="tool-group">
+        <h4>Dashboards & reporting</h4>
+        <ul>
+          <li>Power BI</li>
+          <li>Excel</li>
+        </ul>
+      </div>
+      <div class="tool-group">
+        <h4>Core expertise</h4>
+        <ul>
+          <li>Crisis handling</li>
+          <li>Sentiment analysis</li>
+          <li>Trendspotting</li>
+          <li>Moment marketing</li>
+          <li>Reputation management</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="channels-section">
+    <div class="section-head">
+      <h2>Where I show up</h2>
+      <span class="section-label">Channels managed daily</span>
+    </div>
+    <div class="channels">
+      <span class="chan">Instagram</span>
+      <span class="chan">Twitter / X</span>
+      <span class="chan">Reddit</span>
+      <span class="chan">Quora</span>
+      <span class="chan">LinkedIn</span>
+      <span class="chan">YouTube</span>
+    </div>
+  </section>
+</div>
+
+<footer id="contact">
+  <div class="wrap foot-inner">
+    <div class="foot-eyebrow">Let's talk</div>
+    <h2>Bringing 8 years of<br>real-time listening to Toronto.</h2>
+    <div class="contact-links">
+      <a href="mailto:karanparmar22@gmail.com">karanparmar22@gmail.com</a>
+    </div>
+    <div class="foot-base">
+      <span>Karan Parmar — Community & Social Listening Strategist</span>
+      <span>Mumbai, India → Toronto, Canada</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
